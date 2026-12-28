@@ -109,6 +109,16 @@ pod: # the main pod
           exec: ["/bin/sh", "-c", "sleep 10"]
       terminationGracePeriodSeconds: 45
 
+# Optional Kubernetes constraints shared by Deployment and StatefulSet.
+# Replace "demo" with your Helm release name. Omit this key or use [] to disable.
+# topologySpreadConstraints:
+#   - maxSkew: 1
+#     topologyKey: topology.kubernetes.io/zone
+#     whenUnsatisfiable: ScheduleAnyway
+#     labelSelector:
+#       matchLabels:
+#         app.kubernetes.io/instance: demo
+
 affinity: # passed raw into the pod spec, shared by deployment and statefulset
   podAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
